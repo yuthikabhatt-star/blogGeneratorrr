@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLOG GENERATOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Serif:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/frontend/styles.css" />
+  </head>
+  <body>
+    <div class="background-grid"></div>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">GENAI WORKBENCH</p>
+        <h1>BLOG GENERATOR</h1>
+        <p>
+          Draft high-quality markdown articles from a single prompt. Tune tone,
+          audience, and SEO keywords, then generate in one click.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="blog-form">
+          <div class="field full">
+            <label for="topic">Topic</label>
+            <input id="topic" name="topic" placeholder="e.g., Building RAG apps in Python" required minlength="3" />
+          </div>
+
+          <div class="field">
+            <label for="tone">Tone</label>
+            <input id="tone" name="tone" value="informative" />
+          </div>
+
+          <div class="field">
+            <label for="audience">Audience</label>
+            <input id="audience" name="audience" value="general developers" />
+          </div>
+
+          <div class="field">
+            <label for="words">Target words</label>
+            <input id="words" name="words" type="number" value="1200" min="300" step="100" />
+          </div>
+
+          <div class="field">
+            <label for="keywords">Keywords (comma separated)</label>
+            <input id="keywords" name="keywords" placeholder="RAG, embeddings, vector db" />
+          </div>
+
+          <div class="toggles">
+            <label><input id="includeFaq" name="includeFaq" type="checkbox" checked /> Include FAQ</label>
+            <label><input id="mock" name="mock" type="checkbox" /> Mock mode</label>
+          </div>
+
+          <button id="submitBtn" type="submit">Generate Blog</button>
+        </form>
+      </section>
+
+      <section id="result" class="panel hidden">
+        <h2 id="title"></h2>
+        <h3>Outline</h3>
+        <ol id="outline"></ol>
+        <h3>Article Output</h3>
+        <div id="articleOutput" class="article-output"></div>
+      </section>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="/frontend/app.js"></script>
+  </body>
+  </html>
